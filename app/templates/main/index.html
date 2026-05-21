@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}NoteIt{% endblock %}
+
+{% block content %}
+<div class="nt-sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<main class="nt-app-shell" id="app-shell" data-view="list">
+
+  {# ============= sidebar: folders ============= #}
+  <aside class="nt-sidebar nt-pane" id="sidebar">
+    <div class="nt-pane-header">
+      <h2 class="nt-pane-title">Folders</h2>
+      <button id="new-folder-btn" type="button" class="nt-icon-btn" title="New folder" aria-label="New folder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </button>
+    </div>
+    <ul id="folder-list" class="nt-folder-list"></ul>
+  </aside>
+
+  {# ============= notes list ============= #}
+  <section class="nt-notes-pane nt-pane">
+    <div class="nt-pane-header">
+      <h2 class="nt-pane-title" id="notes-heading">All notes</h2>
+      <button id="new-note-btn" type="button" class="nt-btn nt-btn-primary nt-btn-sm">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
+             stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        New
+      </button>
+    </div>
+    <ul id="note-list" class="nt-note-list"></ul>
+  </section>
+
+  {# ============= editor ============= #}
+  <section class="nt-editor-pane nt-pane">
+    <div id="editor-empty" class="nt-editor-empty">
+      <span class="nt-empty-mark">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>
+          <polyline points="14 3 14 8 19 8"/>
+        </svg>
+      </span>
+      <h2>No note selected</h2>
+      <p>Pick one from the list or create a new note to start writing.</p>
+    </div>
+
+    <div id="editor-pane" class="nt-editor d-none">
+      <div class="nt-editor-toolbar">
+        <button type="button" id="back-to-list" class="nt-btn nt-btn-icon nt-btn-ghost d-md-none" aria-label="Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <input id="note-title" type="text" class="nt-editor-title"
+               placeholder="Untitled" maxlength="200" aria-label="Note title">
+
+        <div class="nt-mode-switch" role="group" aria-label="View mode">
+          <button id="mode-edit" type="button" class="active">Edit</button>
+          <button id="mode-preview" type="button">Preview</button>
+        </div>
+
+        <span id="save-status" class="nt-save-status"></span>
+
+        <button id="delete-note-btn" type="button" class="nt-btn nt-btn-icon nt-btn-danger-ghost"
+                title="Delete note" aria-label="Delete note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+            <path d="M10 11v6"/><path d="M14 11v6"/>
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+          </svg>
+        </button>
+      </div>
+      <div class="nt-editor-divider"></div>
+
+      <div class="nt-editor-body">
+        <textarea id="note-content" class="nt-textarea"
+                  placeholder="Write markdown here..." spellcheck="true"></textarea>
+        <div id="note-preview" class="nt-preview d-none"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+{% endblock %}
+
+{% block scripts %}
+  <script
+    src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"
+    integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi"
+    crossorigin="anonymous"></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"
+    integrity="sha384-+VfUPEb0PdtChMwmBcBmykRMDd+v6D/oFmB3rZM/puCMDYcIvF968OimRh4KQY9a"
+    crossorigin="anonymous"></script>
+  <script src="{{ url_for('static', filename='js/api.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}

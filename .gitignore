@@ -1,0 +1,30 @@
+# Virtualenv
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local secrets / config
+.env
+.env.*
+!.env.example
+
+# Flask / SQLite instance data
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp

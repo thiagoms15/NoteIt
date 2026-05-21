@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Create account - NoteIt{% endblock %}
+{% block body_class %}nt-auth-body{% endblock %}
+{% block navbar %}{% endblock %}
+
+{% block content %}
+<div class="nt-auth-shell">
+  <div class="nt-auth-card">
+    <div class="nt-auth-brand">
+      <span class="nt-brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/>
+          <polyline points="14 3 14 8 19 8"/>
+          <line x1="8" y1="13" x2="16" y2="13"/>
+          <line x1="8" y1="17" x2="13" y2="17"/>
+        </svg>
+      </span>
+      <span class="nt-brand-name">NoteIt</span>
+    </div>
+    <h1 class="nt-auth-title">Create your account</h1>
+    <p class="nt-auth-subtitle">A clean place for your thoughts and notes.</p>
+
+    <form method="post" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="nt-form-group">
+        {{ form.email.label(class="nt-form-label") }}
+        {{ form.email(class="nt-form-control" + (" is-invalid" if form.email.errors else "")) }}
+        {% for err in form.email.errors %}<span class="nt-form-error">{{ err }}</span>{% endfor %}
+      </div>
+      <div class="nt-form-group">
+        {{ form.password.label(class="nt-form-label") }}
+        {{ form.password(class="nt-form-control" + (" is-invalid" if form.password.errors else "")) }}
+        <span class="nt-form-help">At least 12 characters.</span>
+        {% for err in form.password.errors %}<span class="nt-form-error">{{ err }}</span>{% endfor %}
+      </div>
+      <div class="nt-form-group">
+        {{ form.confirm.label(class="nt-form-label") }}
+        {{ form.confirm(class="nt-form-control" + (" is-invalid" if form.confirm.errors else "")) }}
+        {% for err in form.confirm.errors %}<span class="nt-form-error">{{ err }}</span>{% endfor %}
+      </div>
+      <button type="submit" class="nt-auth-submit">Create account</button>
+    </form>
+
+    <p class="nt-auth-foot">
+      Already have an account? <a href="{{ url_for('auth.login') }}">Sign in</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
