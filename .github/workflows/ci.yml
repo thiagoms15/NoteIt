@@ -23,6 +23,10 @@ jobs:
       PYTHONDONTWRITEBYTECODE: "1"
       PIP_DISABLE_PIP_VERSION_CHECK: "1"
       FLASK_ENV: testing
+      # Placeholder to satisfy ProdConfig's import-time SECRET_KEY check.
+      # TestConfig overrides SECRET_KEY, so this value never reaches a running app.
+      # Not a real secret. See config.py:_require_secret_key.
+      SECRET_KEY: ci-import-stub-not-used-at-runtime-xxxxxxxxxxxxxxxx
 
     steps:
       - name: Check out repository
